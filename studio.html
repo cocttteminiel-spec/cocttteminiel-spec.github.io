@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Studio — LUMIÈRE</title>
+  <meta
+    name="description"
+    content="Add or update Unlisted YouTube films in your LUMIÈRE movie catalog and download an updated movies.js file."
+  />
+  <meta name="theme-color" content="#0b0b0c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d4a853' stroke-width='2'/%3E%3Cpolygon points='14,11.5 22,16 14,20.5' fill='%23f3efe6'/%3E%3C/svg%3E"
+  />
+  <style>
+    .studio-main {
+      padding-top: calc(var(--header-h) + 3rem);
+      padding-bottom: 5rem;
+    }
+
+    .studio-intro {
+      max-width: 680px;
+      margin-bottom: 2.75rem;
+    }
+
+    .studio-intro p {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      margin: 0.75rem 0 0;
+      line-height: 1.65;
+    }
+
+    .studio-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-mode-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 0.35rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .studio-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2rem);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      transition: border-color 200ms ease;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .field-inline {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .field-inline input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 0.95rem;
+      font-size: 0.78rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.65rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Preview Column */
+    .preview-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+
+    .preview-stage-box {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #060607;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .preview-stage-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .preview-stage-empty {
+      padding: 1.5rem;
+    }
+
+    .preview-stage-empty strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .yt-status {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      margin-top: 0.2rem;
+    }
+
+    .yt-status.is-ok {
+      color: #8fcf9d;
+    }
+
+    .yt-status.is-err {
+      color: #e88b72;
+    }
+
+    .code-output {
+      margin: 0;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: #070708;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .output-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .github-tip {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .github-tip a {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-stack {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-inline {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Back to LUMIÈRE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="10.2,8.5 16.5,12 10.2,15.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-wordmark" id="studioBrandWordmark">LUMIÈRE</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-studio-nav">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Back to Theater</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main container">
+    <div class="studio-intro">
+      <div class="section-kicker">Creator Helper · Static Tool</div>
+      <h1 class="section-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem);">Movie Studio</h1>
+      <p>
+        Paste an <strong>Unlisted</strong> YouTube link to test it live, fill in your movie details,
+        and download your updated <code>movies.js</code> file. Upload that file to GitHub to publish
+        changes on your site — no backend needed.
+      </p>
+    </div>
+
+    <div class="studio-mode-bar" id="modeBar">
+      <span class="studio-mode-label">Mode:</span>
+      <button type="button" class="genre-tab is-active" data-mode="new" id="modeNewBtn">+ Add New Film</button>
+    </div>
+
+    <div class="studio-grid">
+      <section class="studio-panel" aria-label="Movie details form">
+        <form id="studioForm">
+          <div class="form-grid">
+            <div class="field is-full">
+              <label for="ytUrl">Unlisted YouTube Link *</label>
+              <input
+                type="text"
+                id="ytUrl"
+                placeholder="https://youtu.be/AbCdEf12345"
+                autocomplete="off"
+              />
+              <span class="yt-status" id="ytStatus">Remember: set visibility to Unlisted (not Private) on YouTube.</span>
+            </div>
+
+            <div class="field is-full">
+              <label for="movieTitle">Movie Title *</label>
+              <input type="text" id="movieTitle" placeholder="e.g. Echoes of Tomorrow" required />
+            </div>
+
+            <div class="field">
+              <label for="movieGenre">Genre</label>
+              <input type="text" id="movieGenre" list="genreSuggestions" placeholder="Sci-Fi" value="Sci-Fi" />
+              <datalist id="genreSuggestions">
+                <option value="Sci-Fi"></option>
+                <option value="Drama"></option>
+                <option value="Noir"></option>
+                <option value="Fantasy"></option>
+                <option value="Thriller"></option>
+                <option value="Documentary"></option>
+                <option value="Short Film"></option>
+              </datalist>
+            </div>
+
+            <div class="field">
+              <label for="movieYear">Release Year</label>
+              <input type="number" id="movieYear" min="1900" max="2100" value="2026" />
+            </div>
+
+            <div class="field">
+              <label for="movieRuntime">Runtime</label>
+              <input type="text" id="movieRuntime" placeholder="18 min" value="15 min" />
+            </div>
+
+            <div class="field">
+              <label for="movieDirector">Director / Creator</label>
+              <input type="text" id="movieDirector" placeholder="Your name or studio" />
+            </div>
+
+            <div class="field is-full">
+              <label for="moviePoster">Poster Image Path or URL</label>
+              <div class="field-inline">
+                <input
+                  type="text"
+                  id="moviePoster"
+                  placeholder="assets/my-poster.jpg or https://…"
+                />
+                <button type="button" class="btn btn-secondary btn-sm" id="useYtThumbBtn">Use YouTube Thumb</button>
+              </div>
+              <span class="field-hint">Tip: You can drop a custom poster image into your GitHub <code>assets/</code> folder or click “Use YouTube Thumb”.</span>
+            </div>
+
+            <div class="field is-full">
+              <label for="movieBackdrop">Widescreen Backdrop (optional)</label>
+              <input type="text" id="movieBackdrop" placeholder="Leave blank to reuse poster or YouTube thumbnail" />
+            </div>
+
+            <div class="field is-full">
+              <label for="movieLogline">Short Logline</label>
+              <textarea id="movieLogline" placeholder="One or two intriguing sentences shown on the hero banner."></textarea>
+            </div>
+
+            <div class="field is-full">
+              <label for="movieSynopsis">Full Synopsis</label>
+              <textarea id="movieSynopsis" placeholder="Longer story description shown inside the video theater."></textarea>
+            </div>
+
+            <div class="field is-full">
+              <label for="movieTags">Tags (comma-separated)</label>
+              <input type="text" id="movieTags" placeholder="Atmospheric, Original, Short Film" />
+            </div>
+
+            <div class="field is-full">
+              <label class="checkbox-row" for="movieFeatured">
+                <input type="checkbox" id="movieFeatured" checked />
+                <span>Feature this movie on the homepage hero banner</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" class="btn btn-accent" id="downloadMoviesBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download updated movies.js</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="copyEntryBtn">Copy entry snippet</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="preview-stack" aria-label="Live preview and generated code">
+        <div class="studio-panel">
+          <div class="output-header">
+            <span class="output-label">Live Player Preview</span>
+          </div>
+          <div class="preview-stage-box" id="studioPlayerPreview">
+            <div class="preview-stage-empty">
+              <strong>Waiting for YouTube link</strong>
+              <span>Paste an Unlisted YouTube link to verify it plays right here.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-panel">
+          <div class="output-header">
+            <span class="output-label">Generated Catalog Entry</span>
+          </div>
+          <pre class="code-output" id="codeOutput"></pre>
+          <p class="github-tip">
+            To publish live: click <strong>Download updated movies.js</strong>, then upload/replace
+            <code>movies.js</code> in your GitHub repository
+            (<a href="https://github.com/cocttteminiel-spec/cocttteminiel-spec.github.io" target="_blank" rel="noopener noreferrer">open repo →</a>).
+            Your live site refreshes automatically in ~1 minute.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="movies.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
