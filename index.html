@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIÈRE — Original Cinema</title>
+  <meta
+    name="description"
+    content="LUMIÈRE is a curated screening room for independent, self-generated original films streamed in full theater mode."
+  />
+  <meta property="og:title" content="LUMIÈRE — Original Cinema" />
+  <meta
+    property="og:description"
+    content="Watch original independent films in a distraction-free darkroom theater."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/hero-salt-horizon.jpg" />
+  <meta name="theme-color" content="#0b0b0c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d4a853' stroke-width='2'/%3E%3Cpolygon points='14,11.5 22,16 14,20.5' fill='%23f3efe6'/%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="LUMIÈRE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="10.2,8.5 16.5,12 10.2,15.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-wordmark" id="brandWordmark">LUMIÈRE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#library" class="nav-link is-active" id="navLibrary">Library</a>
+        <button type="button" class="nav-link" id="navWatchlist">
+          Watchlist
+          <span class="nav-count" id="navWatchlistCount">0</span>
+        </button>
+        <a href="#guide" class="nav-link" id="navGuide">Guide</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search films…"
+            aria-label="Search films"
+            autocomplete="off"
+          />
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <a href="studio.html" class="btn-studio-nav" id="studioNavLink" title="Open Movie Studio helper">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add Film</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Spotlight Carousel -->
+    <section class="hero" id="heroSection" aria-label="Featured films">
+      <div class="hero-slides" id="heroSlides"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" id="heroEyebrow">
+            <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+            <span id="heroEyebrowText">Featured Screening · No. 001</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">Salt Horizon</h1>
+          <div class="hero-meta" id="heroMeta"></div>
+          <p class="hero-logline" id="heroLogline"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="heroWatchBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+              <span>Watch Film</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="heroSaveBtn">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Watchlist</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="heroDetailsBtn">Details</button>
+          </div>
+        </div>
+
+        <div class="hero-controls" id="heroControls">
+          <div class="hero-counter" id="heroCounter"><strong>01</strong> / 03</div>
+          <div class="hero-nav-row">
+            <button type="button" class="hero-arrow" id="heroPrevBtn" aria-label="Previous featured film">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured film slides"></div>
+            <button type="button" class="hero-arrow" id="heroNextBtn" aria-label="Next featured film">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <div class="catalog-shell container" id="library">
+      <!-- Personal Watchlist Strip (shown when saved films exist) -->
+      <section class="personal-section" id="watchlistSection" hidden aria-labelledby="watchlistHeading">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Saved Locally</div>
+            <h2 class="section-title" id="watchlistHeading">Your Watchlist</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="clearWatchlistBtn">Clear list</button>
+        </div>
+        <div class="personal-strip" id="watchlistStrip"></div>
+      </section>
+
+      <!-- Full Screening Library -->
+      <section aria-labelledby="libraryHeading">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Complete Archive</div>
+            <h2 class="section-title" id="libraryHeading">Now Showing</h2>
+          </div>
+          <span class="section-meta-note" id="librarySubtitle">Original productions · Free to stream</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="genre-tabs" id="genreTabs" role="tablist" aria-label="Filter by genre"></div>
+          <div class="toolbar-right">
+            <span class="result-count" id="resultCount">3 films</span>
+            <label for="sortSelect" class="sr-only">Sort films</label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort films">
+              <option value="featured">Featured order</option>
+              <option value="newest">Newest first</option>
+              <option value="title">Title A–Z</option>
+              <option value="longest">Longest runtime</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="movie-grid" id="movieGrid"></div>
+      </section>
+    </div>
+
+    <!-- Publishing Guide Band -->
+    <section class="screening-notes" id="guide" aria-labelledby="guideHeading">
+      <div class="container">
+        <div class="section-kicker">Creator Notes</div>
+        <h2 class="section-title" id="guideHeading">Add Your Movies in Minutes</h2>
+        <div class="notes-grid">
+          <article class="note-item">
+            <span class="note-num">01 · Upload</span>
+            <h3 class="note-title">Post as Unlisted on YouTube</h3>
+            <p class="note-text">
+              Upload your film to YouTube and set Visibility to <strong>Unlisted</strong>
+              (not Private). Viewers can watch it right here while keeping it hidden from search.
+            </p>
+          </article>
+          <article class="note-item">
+            <span class="note-num">02 · Generate</span>
+            <h3 class="note-title">Build Your Entry in Studio</h3>
+            <p class="note-text">
+              Open <a href="studio.html" style="color: var(--accent-hover); text-decoration: underline;">Movie Studio</a>,
+              paste your YouTube link, fill in the title and synopsis, and download your updated
+              <code>movies.js</code> file.
+            </p>
+          </article>
+          <article class="note-item">
+            <span class="note-num">03 · Publish</span>
+            <h3 class="note-title">Save on GitHub</h3>
+            <p class="note-text">
+              Replace <code>movies.js</code> in your GitHub repository. GitHub Pages updates
+              your live website automatically in about a minute — completely free.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name" id="footerBrandName">LUMIÈRE</span>
+        <p class="footer-note" id="footerNote">
+          All films presented directly from the creator's private archive.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#library">Library</a>
+        <a href="#guide">Creator Guide</a>
+        <a href="studio.html">Movie Studio</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Theater Cinema Modal -->
+  <div
+    class="theater-modal"
+    id="theaterModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="theaterTitle"
+    aria-hidden="true"
+  >
+    <div class="theater-backdrop" id="theaterBackdrop"></div>
+    <div class="theater-dialog">
+      <button type="button" class="theater-close" id="theaterCloseBtn" aria-label="Close player">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="player-stage" id="playerStage"></div>
+
+      <div class="theater-body">
+        <div class="theater-top">
+          <div>
+            <div class="theater-kicker" id="theaterKicker"></div>
+            <h2 class="theater-title" id="theaterTitle"></h2>
+            <p class="theater-synopsis" id="theaterSynopsis"></p>
+            <div class="theater-actions">
+              <button type="button" class="btn btn-secondary" id="theaterSaveBtn"></button>
+              <button type="button" class="btn btn-ghost" id="theaterShareBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>Copy share link</span>
+              </button>
+              <a href="studio.html" class="btn btn-ghost" id="theaterStudioLink">Edit in Studio</a>
+            </div>
+          </div>
+
+          <div class="theater-specs" id="theaterSpecs"></div>
+        </div>
+
+        <div class="theater-related" id="theaterRelatedWrap">
+          <h3 class="related-heading">More from the Archive</h3>
+          <div class="related-grid" id="theaterRelatedGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="movies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
