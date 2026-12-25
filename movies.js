@@ -80,5 +80,24 @@ window.MOVIES = [
     backdrop: "assets/hero-paper-astronomer.jpg",
     logline: "Beneath a shuttered brass dome, an aging cartographer folds star charts that briefly drift upward to meet the constellations.",
     synopsis: "By candlelight inside an observatory forgotten by the city below, a nocturnal astronomer maps stars that haven't yet appeared in the glass lenses. A tactile fable about imagination, craft, and keeping light alive after dark."
+  },
+  {
+    id: "laila-and-bibo",
+    catalogNumber: "004",
+    title: "Laila and Bibo",
+    year: 2026,
+    runtime: "Short",
+    runtimeMinutes: 1,
+    genre: "Short Film",
+    tags: ["Original", "Short Film"],
+    director: "LUMIÈRE Studios",
+    rating: "NR",
+    format: "HD · Short",
+    featured: true,
+    youtubeUrl: "https://youtube.com/shorts/Ja92wzGqyTo?si=9xU16Vnm4WIxx8OG",
+    poster: "https://img.youtube.com/vi/Ja92wzGqyTo/hqdefault.jpg",
+    backdrop: "https://img.youtube.com/vi/Ja92wzGqyTo/hqdefault.jpg",
+    logline: "An original short film from the LUMIÈRE archive.",
+    synopsis: "Stream Laila and Bibo directly in full theater mode."
   }
 ];
